@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diện Chẩn Bùi Quốc Châu – Bản Đồ Huyệt Đạo Tương Tác</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Noto+Serif+Vietnamese:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1008;
+    --paper: #fdf6ee;
+    --sienna: #8b3a1a;
+    --gold: #c9900a;
+    --gold-light: #f0c050;
+    --rose: #c0392b;
+    --sage: #4a7c59;
+    --muted: #7a6a5a;
+    --card: #fff8ef;
+    --border: #d4b896;
+    --highlight: #fff3cd;
+    --active-dot: #e74c3c;
+    --dim: rgba(0,0,0,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Serif Vietnamese', serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #2c1206 0%, #5a2010 50%, #8b3a1a 100%);
+    color: #f5e0c0;
+    padding: 28px 40px 22px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--gold);
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9900a' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .header-icon {
+    font-size: 48px; line-height: 1;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+  }
+  .header-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem; font-weight: 700;
+    color: #f5e0c0;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    letter-spacing: 0.02em;
+  }
+  .header-text p {
+    font-size: 0.85rem; color: #d4b896; margin-top: 4px;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(201,144,10,0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 16px; }
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 20px;
+    padding: 20px 16px;
+  }
+  @media (max-width: 1024px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+
+  /* TABS */
+  .tab-bar {
+    display: flex; gap: 0;
+    background: #e8ddd0;
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-bottom: none;
+  }
+  .tab-btn {
+    flex: 1; padding: 11px 8px;
+    background: none; border: none; cursor: pointer;
+    font-family: 'Noto Serif Vietnamese', serif;
+    font-size: 0.82rem; font-weight: 500;
+    color: var(--muted);
+    transition: all 0.2s;
+    border-right: 1px solid var(--border);
+  }
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn.active {
+    background: var(--card);
+    color: var(--sienna);
+    font-weight: 600;
+    box-shadow: inset 0 -2px 0 var(--gold);
+  }
+  .tab-btn:hover:not(.active) { background: #f0e8dc; color: var(--ink); }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* FACE MAP SVG */
+  .face-map-container {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+    padding: 20px;
+    position: relative;
+    min-height: 520px;
+  }
+  .face-map-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .face-map-wrap svg {
+    width: 100%; height: auto;
+    display: block;
+  }
+  .face-map-wrap img {
+    width: 100%; height: auto;
+    display: block;
+    opacity: 0.18;
+    position: absolute; top: 0; left: 0;
+    pointer-events: none;
+  }
+
+  /* Acupoint dots */
+  .acupoint {
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .acupoint circle {
+    transition: all 0.15s;
+    fill: #c0392b;
+    stroke: #fff;
+    stroke-width: 1;
+  }
+  .acupoint:hover circle, .acupoint.active circle {
+    fill: var(--gold);
+    stroke: var(--sienna);
+    stroke-width: 2;
+    r: 10;
+  }
+  .acupoint.highlighted circle {
+    fill: #27ae60;
+    stroke: #fff;
+    stroke-width: 2;
+  }
+  .acupoint text {
+    pointer-events: none;
+    fill: #fff;
+    font-size: 8px;
+    font-weight: bold;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .acupoint.active text, .acupoint:hover text { fill: var(--ink); font-size: 7px; }
+
+  /* Legend */
+  .map-legend {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem; color: var(--muted);
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid #fff; }
+
+  /* RIGHT PANEL */
+  .right-panel { display: flex; flex-direction: column; gap: 16px; }
+
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px var(--dim);
+  }
+  .info-card-header {
+    background: linear-gradient(90deg, #2c1206, #5a2010);
+    color: #f5e0c0;
+    padding: 12px 16px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .info-card-body { padding: 16px; }
+
+  /* Acupoint detail */
+  .detail-placeholder {
+    text-align: center; color: var(--muted);
+    padding: 24px 0;
+    font-size: 0.85rem; line-height: 1.8;
+  }
+  .detail-placeholder .icon { font-size: 36px; margin-bottom: 8px; }
+
+  .point-detail { animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .point-number {
+    display: inline-block;
+    background: var(--sienna);
+    color: #fff;
+    border-radius: 50%;
+    width: 44px; height: 44px;
+    line-height: 44px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    float: left; margin-right: 12px;
+  }
+  .point-meta { overflow: hidden; }
+  .point-meta h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--sienna); }
+  .point-meta .coords { font-size: 0.78rem; color: var(--muted); }
+
+  .detail-section { margin-top: 14px; }
+  .detail-label {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--gold); margin-bottom: 4px;
+  }
+  .detail-value {
+    font-size: 0.85rem; color: var(--ink); line-height: 1.6;
+    background: #fdf2e4; border-left: 3px solid var(--gold);
+    padding: 8px 10px; border-radius: 0 6px 6px 0;
+  }
+  .contraindication { border-left-color: var(--rose); background: #fff0ee; color: var(--rose); }
+
+  .tag-group { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .tag {
+    background: #e8ddd0; color: var(--sienna);
+    border: 1px solid #d0b090;
+    border-radius: 12px; padding: 3px 10px;
+    font-size: 0.75rem; font-weight: 500;
+  }
+
+  /* DISEASE GROUPS */
+  .disease-list { display: flex; flex-direction: column; gap: 8px; }
+  .disease-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .disease-item:hover { box-shadow: 0 4px 16px var(--dim); }
+  .disease-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #fdf6ee, #f5e8d8);
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .disease-header.open { border-bottom-color: var(--border); }
+  .disease-icon { font-size: 20px; }
+  .disease-name {
+    flex: 1;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.92rem; font-weight: 600; color: var(--sienna);
+  }
+  .disease-count {
+    background: var(--sienna); color: #fff;
+    border-radius: 12px; padding: 2px 8px;
+    font-size: 0.72rem; font-weight: 600;
+  }
+  .chevron { color: var(--muted); transition: transform 0.2s; font-size: 0.8rem; }
+  .disease-header.open .chevron { transform: rotate(180deg); }
+
+  .disease-body {
+    display: none; padding: 12px 14px;
+  }
+  .disease-body.open { display: block; animation: fadeIn 0.2s; }
+  .disease-desc {
+    font-size: 0.8rem; color: var(--muted);
+    margin-bottom: 10px; line-height: 1.6;
+    border-bottom: 1px dashed var(--border); padding-bottom: 8px;
+  }
+  .point-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .point-chip {
+    background: var(--sienna);
+    color: #fff; border: none;
+    border-radius: 16px;
+    padding: 5px 12px;
+    font-size: 0.78rem; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Noto Serif Vietnamese', serif;
+  }
+  .point-chip:hover { background: var(--gold); color: var(--ink); transform: scale(1.05); }
+
+  .highlight-btn {
+    margin-top: 10px;
+    background: none;
+    border: 1.5px solid var(--sage);
+    color: var(--sage);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    font-family: 'Noto Serif Vietnamese', serif;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .highlight-btn:hover { background: var(--sage); color: #fff; }
+  .highlight-btn.active-hl { background: var(--sage); color: #fff; }
+
+  /* SEARCH */
+  .search-wrap {
+    display: flex; gap: 8px;
+    margin-bottom: 14px;
+  }
+  .search-wrap input {
+    flex: 1; padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 0.85rem;
+    font-family: 'Noto Serif Vietnamese', serif;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color: var(--gold); }
+  .search-wrap button {
+    background: var(--sienna); color: #fff;
+    border: none; border-radius: 8px;
+    padding: 9px 16px;
+    cursor: pointer; font-size: 0.85rem;
+    transition: background 0.15s;
+  }
+  .search-wrap button:hover { background: var(--gold); color: var(--ink); }
+
+  /* TABLE */
+  .points-table-wrap { overflow-x: auto; max-height: 460px; overflow-y: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  th {
+    background: #2c1206; color: #f5e0c0;
+    padding: 9px 10px; text-align: left;
+    position: sticky; top: 0; z-index: 2;
+    font-weight: 600;
+  }
+  td { padding: 8px 10px; border-bottom: 1px solid #ecdfc8; vertical-align: top; line-height: 1.5; }
+  tr:nth-child(even) td { background: #fdf2e4; }
+  tr:hover td { background: #fff3cd; cursor: pointer; }
+  .td-num { font-weight: 700; color: var(--sienna); white-space: nowrap; }
+  .td-pos { color: var(--muted); font-size: 0.75rem; white-space: nowrap; }
+  .td-effect { color: var(--ink); }
+
+  /* FOOTER */
+  footer {
+    background: #1a0d05;
+    color: #a08070;
+    padding: 20px 40px;
+    font-size: 0.78rem;
+    line-height: 1.8;
+    border-top: 3px solid var(--gold);
+    margin-top: 20px;
+  }
+  footer a { color: var(--gold-light); }
+  footer strong { color: #d4b896; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #ede0cc; }
+  ::-webkit-scrollbar-thumb { background: #c0a080; border-radius: 3px; }
+
+  /* TOOLTIP */
+  .tooltip {
+    position: fixed;
+    background: rgba(44,18,6,0.95);
+    color: #f5e0c0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    max-width: 240px;
+    pointer-events: none;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    border: 1px solid var(--gold);
+    display: none;
+    line-height: 1.5;
+  }
+  .tooltip.show { display: block; }
+  .tooltip strong { color: var(--gold-light); font-size: 0.9rem; }
+
+  /* NOTICE */
+  .medical-notice {
+    background: #fff8e1;
+    border: 1.5px solid #f0c050;
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.78rem;
+    color: #7a5a00;
+    display: flex; gap: 10px; align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .medical-notice .icon { font-size: 18px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-icon">🌿</div>
+  <div class="header-text">
+    <h1>Diện Chẩn – Tra cứu huyệt đạo (tham khảo)</h1>
+    <p>Bản đồ huyệt đạo tương tác</p>
+  </div>
+  <div class="header-badge">
+    <div>dienchan.com</div>
+    <div style="color:#f0c050;font-weight:600">Chính thức</div>
+  </div>
+</header>
+
+<div class="main-grid container">
+  <!-- LEFT: Map + Tables -->
+  <div>
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('map-tab', this)">🗺️ Bản Đồ Huyệt</button>
+      <button class="tab-btn" onclick="switchTab('disease-tab', this)">💊 Bộ Huyệt Theo Bệnh</button>
+      <button class="tab-btn" onclick="switchTab('table-tab', this)">📋 Danh Sách Huyệt</button>
+    </div>
+
+    <!-- TAB 1: MAP -->
+    <div id="map-tab" class="tab-panel active face-map-container">
+      <div class="medical-notice">
+        <span class="icon">⚠️</span>
+        <span>Nhấn vào các điểm huyệt trên bản đồ để xem thông tin chi tiết. Màu <b style="color:#c0392b">đỏ</b>: huyệt thông thường · Màu <b style="color:#27ae60">xanh</b>: huyệt đang highlight theo bệnh lý · Màu <b style="color:#c9900a">vàng</b>: huyệt đang chọn.</span>
+      </div>
+      <div class="face-map-wrap">
+        <svg id="faceSVG" viewBox="0 0 500 580" xmlns="http://www.w3.org/2000/svg">
+          <!-- Face outline -->
+          <defs>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+              <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Face shape -->
+          <ellipse cx="250" cy="270" rx="145" ry="190" fill="#fdebd0" stroke="#c4956a" stroke-width="2"/>
+          <!-- Forehead -->
+          <path d="M140,160 Q180,100 250,90 Q320,100 360,160" fill="none" stroke="#c4956a" stroke-width="1.5"/>
+          <!-- Eyes -->
+          <ellipse cx="185" cy="235" rx="28" ry="14" fill="#e8c99a" stroke="#8b5e3c" stroke-width="1.5"/>
+          <ellipse cx="315" cy="235" rx="28" ry="14" fill="#e8c99a" stroke="#8b5e3c" stroke-width="1.5"/>
+          <ellipse cx="185" cy="235" rx="12" ry="9" fill="#5d3a1a"/>
+          <ellipse cx="315" cy="235" rx="12" ry="9" fill="#5d3a1a"/>
+          <!-- Eyebrows -->
+          <path d="M155,215 Q185,205 215,210" fill="none" stroke="#5d3a1a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M285,210 Q315,205 345,215" fill="none" stroke="#5d3a1a" stroke-width="3" stroke-linecap="round"/>
+          <!-- Nose -->
+          <path d="M250,250 L238,310 Q250,320 262,310 Z" fill="#e8c99a" stroke="#c4956a" stroke-width="1.5"/>
+          <ellipse cx="240" cy="312" rx="12" ry="7" fill="#e0b890"/>
+          <ellipse cx="260" cy="312" rx="12" ry="7" fill="#e0b890"/>
+          <!-- Mouth -->
+          <path d="M215,370 Q250,390 285,370" fill="none" stroke="#c4956a" stroke-width="2"/>
+          <path d="M215,370 Q250,360 285,370" fill="#f0b8a0" stroke="#c4956a" stroke-width="1.5"/>
+          <!-- Ears -->
+          <ellipse cx="100" cy="270" rx="20" ry="32" fill="#f0d0b0" stroke="#c4956a" stroke-width="1.5"/>
+          <ellipse cx="400" cy="270" rx="20" ry="32" fill="#f0d0b0" stroke="#c4956a" stroke-width="1.5"/>
+          <!-- Hair -->
+          <path d="M140,160 Q120,120 130,80 Q180,50 250,45 Q320,50 370,80 Q380,120 360,160" fill="#5d3a1a" stroke="none"/>
+          <!-- Chin -->
+          <path d="M200,430 Q250,460 300,430" fill="#fdebd0" stroke="#c4956a" stroke-width="1.5"/>
+          <!-- Grid lines (subtle) -->
+          <g stroke="#c4956a" stroke-width="0.3" stroke-dasharray="3,4" opacity="0.4">
+            <line x1="105" y1="140" x2="395" y2="140"/>
+            <line x1="105" y1="180" x2="395" y2="180"/>
+            <line x1="105" y1="215" x2="395" y2="215"/>
+            <line x1="105" y1="250" x2="395" y2="250"/>
+            <line x1="105" y1="280" x2="395" y2="280"/>
+            <line x1="105" y1="315" x2="395" y2="315"/>
+            <line x1="105" y1="345" x2="395" y2="345"/>
+            <line x1="105" y1="375" x2="395" y2="375"/>
+            <line x1="105" y1="410" x2="395" y2="410"/>
+            <line x1="105" y1="440" x2="395" y2="440"/>
+            <line x1="250" y1="90" x2="250" y2="470"/>
+            <line x1="210" y1="90" x2="210" y2="470"/>
+            <line x1="290" y1="90" x2="290" y2="470"/>
+            <line x1="175" y1="120" x2="175" y2="440"/>
+            <line x1="325" y1="120" x2="325" y2="440"/>
+            <line x1="145" y1="160" x2="145" y2="420"/>
+            <line x1="355" y1="160" x2="355" y2="420"/>
+          </g>
+          <!-- Zone labels -->
+          <g font-size="9" fill="#8b5e3c" opacity="0.7" font-family="serif">
+            <text x="94" y="143">O</text><text x="94" y="183">I</text>
+            <text x="88" y="218">II</text><text x="85" y="253">III</text>
+            <text x="85" y="283">IV</text><text x="86" y="315">V</text>
+            <text x="83" y="348">VI</text><text x="81" y="378">VII</text>
+            <text x="79" y="413">VIII</text><text x="82" y="443">IX</text>
+            <text x="85" y="468">X</text>
+          </g>
+        </svg>
+        <!-- Acupoints layer (will be injected by JS) -->
+        <svg id="acupointsSVG" viewBox="0 0 500 580" xmlns="http://www.w3.org/2000/svg"
+          style="position:absolute;top:0;left:0;width:100%;height:100%">
+        </svg>
+      </div>
+      <div class="map-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#c0392b"></div>Huyệt thông thường</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#c9900a"></div>Đang chọn</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#27ae60"></div>Bộ huyệt nổi bật</div>
+        <div style="margin-left:auto;font-size:0.75rem;color:var(--muted)">Nhấn vào huyệt để xem chi tiết</div>
+      </div>
+    </div>
+
+    <!-- TAB 2: DISEASE GROUPS -->
+    <div id="disease-tab" class="tab-panel face-map-container" style="display:none">
+      <div class="medical-notice">
+        <span class="icon">💡</span>
+        <span>Nhấn <b>Highlight trên bản đồ</b> để xem bộ huyệt trên bản đồ. Nhấn số huyệt để xem thông tin chi tiết.</span>
+      </div>
+      <div class="disease-list" id="diseaseList"></div>
+    </div>
+
+    <!-- TAB 3: TABLE -->
+    <div id="table-tab" class="tab-panel face-map-container" style="display:none">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Tìm huyệt số, vị trí hoặc tác dụng..." oninput="filterTable()">
+        <button onclick="filterTable()">Tìm</button>
+      </div>
+      <div class="points-table-wrap">
+        <table id="pointsTable">
+          <thead>
+            <tr>
+              <th>Huyệt</th>
+              <th>Tọa độ</th>
+              <th>Vị trí trên mặt</th>
+              <th>Tác dụng chính</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Info Panel -->
+  <div class="right-panel">
+    <div class="info-card">
+      <div class="info-card-header">🔍 Thông Tin Huyệt</div>
+      <div class="info-card-body" id="pointInfoPanel">
+        <div class="detail-placeholder">
+          <div class="icon">☝️</div>
+          <div>Nhấn vào một điểm huyệt trên bản đồ hoặc một số huyệt trong bộ huyệt để xem thông tin chi tiết</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">📌 Huyệt Đang Xem</div>
+      <div class="info-card-body">
+        <div id="activeGroupInfo" style="font-size:0.82rem;color:var(--muted);line-height:1.7">
+          Chọn bộ huyệt bên trái để xem danh sách các huyệt trong bộ đó.
+        </div>
+        <div id="activeGroupChips" class="point-chips" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-header">ℹ️ Về Diện Chẩn</div>
+      <div class="info-card-body" style="font-size:0.8rem;line-height:1.8;color:var(--ink)">
+        <p><strong>GS.TSKH Bùi Quốc Châu</strong> (sinh 3/4/1942, Vĩnh Long) sáng lập Diện Chẩn – Điều Khiển Liệu Pháp từ năm 1980. Phương pháp dựa trên nguyên lý <em>khuôn mặt là bản đồ phản chiếu toàn thân</em>.</p>
+        <p style="margin-top:8px">Trung tâm Việt Y Đạo Quốc tế:<br>16 Ký Con, Q.Phú Nhuận, TP.HCM</p>
+        <p style="margin-top:8px">🌐 <a href="https://dienchan.com" target="_blank" style="color:var(--gold)">dienchan.com</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>Nguồn tham khảo chính thức:</strong>
+  GS.TSKH Bùi Quốc Châu – <a href="https://dienchan.com" target="_blank">dienchan.com</a> · 
+  Học Viện Sức Khỏe & Sự Sống LAT – <a href="https://latacademy.com/tra-cuu-huyet-dien-chan-bui-quoc-chau/" target="_blank">latacademy.com</a> ·
+  Hội Quán Diện Chẩn BQC – <a href="https://hoiquandienchanbqc.com" target="_blank">hoiquandienchanbqc.com</a><br>
+  ⚠️ <strong>Lưu ý:</strong> Ứng dụng này chỉ mang tính chất tham khảo và giáo dục. Không thay thế chẩn đoán và điều trị y tế chuyên nghiệp. Hãy tham khảo ý kiến bác sĩ hoặc chuyên gia Diện Chẩn có chứng nhận trước khi áp dụng.
+</footer>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+// ====================== DATA ======================
+const POINTS = {
+  0:  { name:"Huyệt 0", coord:"{L, VII}", pos:"Hai bên thái dương, ngang mang tai", fx:"An thần, giáng khí, hạ huyết áp, thư giãn toàn thân, trị đau đầu, chóng mặt. Huyệt Giáng quan trọng nhất – Tứ Đại Huyệt.", contra:"", zone:"thái dương", tags:["An thần","Hạ áp","Giáng khí","Tứ Đại Huyệt"], x:85, y:345 },
+  1:  { name:"Huyệt 1", coord:"{O, 7}", pos:"Giữa hai huyệt 0 (điểm đối xứng), trên đường ngang", fx:"An thần, điều hòa nhịp tim, tăng huyết áp, thăng khí, tăng lực, làm ấm người, cường dương, giảm đau cột sống.", contra:"Huyết áp cao – không dùng huyệt này.", zone:"giữa mặt", tags:["Thăng khí","Tăng áp","Bổ dương"], x:250, y:140 },
+  3:  { name:"Huyệt 3", coord:"{AB, VII-VIII}", pos:"Cạnh cánh mũi, rãnh mũi miệng trên", fx:"Giáng khí, hạ huyết áp, thông đại tiện, trị táo bón, tiêu viêm, giảm đau. Huyệt Giáng.", contra:"", zone:"cánh mũi", tags:["Giáng khí","Hạ áp","Tiêu viêm"], x:228, y:320 },
+  6:  { name:"Huyệt 6", coord:"{A, X}", pos:"Viền môi trên, sát nhân trung", fx:"Bổ thận, tăng sinh lực, điều hòa nội tiết, cầm máu, điều hòa đường huyết.", contra:"", zone:"môi trên", tags:["Bổ thận","Nội tiết","Cầm máu"], x:250, y:365 },
+  7:  { name:"Huyệt 7", coord:"{O, IX}", pos:"Giữa đáy mũi – cạnh lỗ mũi dưới", fx:"Bổ thận âm, tăng tiết dịch, điều hòa đường huyết, trị tiểu đường, hỗ trợ nội tiết tố.", contra:"", zone:"chân mũi", tags:["Bổ thận âm","Tiểu đường","Nội tiết"], x:250, y:318 },
+  8:  { name:"Huyệt 8", coord:"{O, V-VI}", pos:"Giữa sống mũi (điểm giữa)", fx:"Điều hòa nội tiết, trị bướu cổ, tiểu đường, điều hòa tuyến giáp, hỗ trợ tuyến yên.", contra:"", zone:"sống mũi", tags:["Tuyến giáp","Nội tiết","Tiểu đường"], x:250, y:280 },
+  11: { name:"Huyệt 11", coord:"{D, XII}", pos:"Cằm, gần mép cằm", fx:"Điều hòa hệ tiết niệu và sinh dục, hỗ trợ điều trị các bệnh phụ khoa.", contra:"", zone:"cằm", tags:["Sinh dục","Tiết niệu","Phụ khoa"], x:220, y:448 },
+  14: { name:"Huyệt 14", coord:"{L, VIII}", pos:"Vùng mang tai dưới, trước tai", fx:"Chống nghẽn nghẹt, thông khí, trị viêm họng, khó thở, phù nề, thông đường hô hấp.", contra:"", zone:"mang tai", tags:["Thông khí","Viêm họng","Chống nghẹt"], x:92, y:380 },
+  17: { name:"Huyệt 17", coord:"{D, IX}", pos:"Rãnh mũi miệng, phía dưới cánh mũi", fx:"Bổ thận dương, tăng lực, điều hòa sinh dục, điều trị liệt dương, bổ ấm.", contra:"", zone:"rãnh mũi miệng", tags:["Bổ thận dương","Sinh dục","Bổ ấm"], x:234, y:325 },
+  19: { name:"Huyệt 19", coord:"{O, XII}", pos:"Đỉnh cằm, giữa cằm phía dưới", fx:"Giáng khí mạnh, hạ huyết áp, chống nghẽn nghẹt, thông đại tiểu tiện, trị táo bón, bí tiểu – một trong Tứ Đại Huyệt.", contra:"", zone:"cằm", tags:["Giáng khí","Hạ áp","Tứ Đại Huyệt"], x:250, y:450 },
+  20: { name:"Huyệt 20", coord:"{BC, VI}", pos:"Điểm giữa hai mắt (ấn đường)", fx:"Điều hòa nội tiết, tuyến yên, tuyến giáp, bướu cổ, trị đau đầu vùng trán.", contra:"", zone:"ấn đường", tags:["Tuyến yên","Tuyến giáp","Nội tiết"], x:250, y:215 },
+  21: { name:"Huyệt 21", coord:"{B, VII}", pos:"Cạnh sống mũi dưới, góc trong mắt", fx:"Thông mũi, trị viêm xoang, nghẹt mũi, hỗ trợ hô hấp.", contra:"", zone:"sống mũi", tags:["Viêm xoang","Thông mũi"], x:237, y:258 },
+  22: { name:"Huyệt 22", coord:"{BC, XI}", pos:"Góc miệng, mép môi ngoài", fx:"Bổ ấm huyết, bồi bổ cơ thể, tăng sinh lực, trị hoa mắt chóng mặt do thiếu máu, bổ huyết.", contra:"", zone:"góc miệng", tags:["Bổ huyết","Bổ ấm","Tăng lực"], x:213, y:372 },
+  24: { name:"Huyệt 24", coord:"{H, V}", pos:"Đuôi mắt (khóe mắt ngoài)", fx:"Trị các bệnh về mắt, đau đầu một bên (đau nửa đầu), thông khí huyết vùng đầu.", contra:"", zone:"đuôi mắt", tags:["Mắt","Đau nửa đầu"], x:329, y:247 },
+  26: { name:"Huyệt 26", coord:"{O, VIII}", pos:"Nhân trung (rãnh môi-mũi), điểm giữa", fx:"Điều hòa nội tiết, thông khí, giải dị ứng, trị ngứa mề đay, cấp cứu ngất xỉu – một trong Tứ Đại Huyệt.", contra:"", zone:"nhân trung", tags:["Dị ứng","Ngứa","Tứ Đại Huyệt","Cấp cứu"], x:250, y:340 },
+  29: { name:"Huyệt 29", coord:"{D, X}", pos:"Vùng má dưới, gần góc miệng", fx:"Điều hòa tiêu hóa, trị đầy hơi, hỗ trợ ruột già.", contra:"", zone:"má dưới", tags:["Tiêu hóa","Ruột già"], x:220, y:395 },
+  31: { name:"Huyệt 31", coord:"{F, VII}", pos:"Vùng má giữa phía ngoài", fx:"Điều hòa tuần hoàn, thông khí huyết vùng mặt.", contra:"", zone:"má giữa", tags:["Tuần hoàn","Thông khí"], x:165, y:320 },
+  34: { name:"Huyệt 34", coord:"{C, IV}", pos:"Lông mày giữa – điểm chính giữa lông mày", fx:"An thần mạnh, trị mất ngủ, nhức đầu, giảm đau toàn thân, ổn định thần kinh.", contra:"", zone:"lông mày", tags:["An thần","Mất ngủ","Giảm đau"], x:222, y:210 },
+  37: { name:"Huyệt 37", coord:"{D, VIII}", pos:"Rãnh mũi miệng, vùng má", fx:"Thông khí huyết, điều hòa tuần hoàn, tan máu bầm, bồi bổ.", contra:"", zone:"má", tags:["Tuần hoàn","Tan máu bầm","Bổ"], x:225, y:310 },
+  39: { name:"Huyệt 39", coord:"{E, IX}", pos:"Rãnh mũi miệng, góc trên gần cánh mũi", fx:"Chống nghẽn, thông đường hô hấp, trị hen suyễn, viêm xoang, thông khí.", contra:"", zone:"rãnh mũi miệng", tags:["Hô hấp","Viêm xoang","Hen suyễn"], x:218, y:315 },
+  40: { name:"Huyệt 40", coord:"{E, VIII}", pos:"Vùng cạnh mũi, ngang gò má", fx:"Thông khí, điều hòa hô hấp.", contra:"", zone:"cánh mũi", tags:["Hô hấp","Thông khí"], x:274, y:305 },
+  41: { name:"Huyệt 41", coord:"{E, IX}", pos:"Rãnh mũi miệng dưới", fx:"Tăng cường tiêu hóa, trị đau dạ dày, điều hòa hệ tiêu hóa.", contra:"", zone:"rãnh mũi miệng", tags:["Dạ dày","Tiêu hóa"], x:278, y:320 },
+  45: { name:"Huyệt 45", coord:"{B, VIII}", pos:"Giữa sống mũi, điểm ngang mắt", fx:"An thần, chống run rẩy, điều hòa thần kinh tự chủ, ổn định cảm xúc.", contra:"", zone:"sống mũi", tags:["An thần","Run rẩy","Thần kinh"], x:250, y:270 },
+  50: { name:"Huyệt 50", coord:"{E, IV}", pos:"Đầu lông mày phía trong, sát mũi", fx:"An thần mạnh, trị mất ngủ, đau đầu, tăng huyết áp thể hư. Huyệt bổ quan trọng, điều hòa thần kinh.", contra:"", zone:"đầu lông mày", tags:["An thần","Mất ngủ","Bổ"], x:213, y:213 },
+  51: { name:"Huyệt 51", coord:"{D, XII}", pos:"Cằm, vùng dưới môi", fx:"Điều hòa hệ tiết niệu – sinh dục, bổ thận, trị các bệnh phụ khoa.", contra:"", zone:"cằm", tags:["Tiết niệu","Sinh dục","Bổ thận"], x:230, y:445 },
+  53: { name:"Huyệt 53", coord:"{O, X}", pos:"Giữa môi dưới và cằm (chính giữa)", fx:"Điều hòa ruột già, thông đại tiện, giáng khí.", contra:"", zone:"dưới môi", tags:["Ruột già","Đại tiện","Giáng khí"], x:250, y:405 },
+  58: { name:"Huyệt 58", coord:"{G, VII}", pos:"Vùng thái dương, giữa tai và mắt", fx:"Thông khí huyết, trị đau thái dương, nhức nửa đầu, giảm căng thẳng.", contra:"", zone:"thái dương", tags:["Đau đầu","Thái dương","Thông khí"], x:140, y:340 },
+  59: { name:"Huyệt 59", coord:"{K, VI}", pos:"Gò má ngoài, phía trước tai", fx:"Thông khí huyết, trị đau vai gáy, bồi bổ, giảm mệt mỏi.", contra:"", zone:"gò má ngoài", tags:["Vai gáy","Bổ","Thông khí"], x:125, y:300 },
+  61: { name:"Huyệt 61", coord:"{B, VII}", pos:"Trên sống mũi, gần đỉnh", fx:"Cầm máu, tiêu viêm, giải nhiệt, thông khí, giáng khí.", contra:"", zone:"sống mũi", tags:["Cầm máu","Tiêu viêm","Giải nhiệt"], x:250, y:255 },
+  63: { name:"Huyệt 63", coord:"{O, VIII-IX}", pos:"Chân mũi (điểm giữa đáy mũi)", fx:"Điều hòa đường huyết, bổ thận, trị chóng mặt, điều hòa nội tiết.", contra:"", zone:"chân mũi", tags:["Đường huyết","Bổ thận","Nội tiết"], x:250, y:310 },
+  64: { name:"Huyệt 64", coord:"{D, VIII}", pos:"Rãnh mũi, cạnh cánh mũi", fx:"Thông khí, tiêu đàm, hỗ trợ giảm béo phì.", contra:"", zone:"rãnh mũi", tags:["Tiêu đàm","Béo phì","Thông khí"], x:230, y:315 },
+  65: { name:"Huyệt 65", coord:"{D, IV}", pos:"Giữa lông mày, điểm trung tâm", fx:"An thần, trị nhức đầu, điều hòa thần kinh, điều hòa tuyến yên.", contra:"", zone:"lông mày", tags:["An thần","Tuyến yên","Đau đầu"], x:220, y:215 },
+  70: { name:"Huyệt 70", coord:"{F, IX}", pos:"Gò má, vùng giữa má", fx:"Điều hòa tuần hoàn, thông khí huyết.", contra:"", zone:"má", tags:["Tuần hoàn"], x:285, y:345 },
+  73: { name:"Huyệt 73", coord:"{G, VI}", pos:"Gò má, vùng trước tai", fx:"Thông khí huyết, bồi bổ, trị đau vai, hỗ trợ tuần hoàn vùng đầu mặt.", contra:"", zone:"gò má", tags:["Vai","Bổ","Tuần hoàn"], x:130, y:290 },
+  75: { name:"Huyệt 75", coord:"{C, VIII}", pos:"Rãnh mũi miệng trên, gần cánh mũi", fx:"Điều hòa dạ dày, trị đau dạ dày, buồn nôn.", contra:"", zone:"rãnh mũi miệng", tags:["Dạ dày","Buồn nôn"], x:228, y:313 },
+  79: { name:"Huyệt 79", coord:"{L, VIII}", pos:"Trước vành tai trên", fx:"Thông khí huyết, trị ù tai, điếc.", contra:"", zone:"trước tai", tags:["Tai","Ù tai","Điếc"], x:100, y:360 },
+  85: { name:"Huyệt 85", coord:"{D, XI}", pos:"Vùng má dưới, phía ngoài miệng", fx:"Chống nghẽn, tăng tiết dịch, trị khô miệng, cổ họng khô.", contra:"", zone:"má dưới", tags:["Khô miệng","Tiết dịch","Chống nghẹt"], x:212, y:413 },
+  87: { name:"Huyệt 87", coord:"{O, XII}", pos:"Cằm dưới, điểm giữa", fx:"Chống nghẽn nghẹt mạnh, thông đại tiểu tiện, hỗ trợ tiêu hóa.", contra:"", zone:"cằm dưới", tags:["Chống nghẹt","Đại tiện","Tiêu hóa"], x:250, y:455 },
+  89: { name:"Huyệt 89", coord:"{D, XI}", pos:"Má dưới phía trong, gần miệng", fx:"Điều hòa hệ tiêu hóa, trị tiêu chảy, rối loạn tiêu hóa.", contra:"", zone:"má dưới", tags:["Tiêu chảy","Tiêu hóa"], x:228, y:415 },
+  97: { name:"Huyệt 97", coord:"{D, III}", pos:"Trán giữa, ngang lông mày phía trong", fx:"Điều hòa thần kinh, trị đau đầu vùng trán, căng thẳng.", contra:"", zone:"trán", tags:["Đau đầu","Thần kinh","Trán"], x:228, y:195 },
+  98: { name:"Huyệt 98", coord:"{E, III}", pos:"Trán bên, ngang giữa lông mày", fx:"Điều hòa thần kinh, trị đau đầu bên thái dương.", contra:"", zone:"trán bên", tags:["Đau đầu","Thần kinh"], x:215, y:195 },
+  100: { name:"Huyệt 100", coord:"{L, IV}", pos:"Đuôi lông mày – thái dương", fx:"An thần, trị chứng tê liệt nửa người, đau vai gáy, thông khí huyết.", contra:"", zone:"thái dương", tags:["Liệt nửa người","Vai gáy","An thần"], x:140, y:210 },
+  101: { name:"Huyệt 101", coord:"{BC, XII}", pos:"Môi dưới, vùng giữa", fx:"Điều hòa hệ tiêu hóa, hỗ trợ dạ dày.", contra:"", zone:"môi dưới", tags:["Tiêu hóa","Dạ dày"], x:238, y:445 },
+  103: { name:"Huyệt 103", coord:"{C, II}", pos:"Trán cao, trên lông mày trong", fx:"Trừ đàm thấp, điều hòa nội tiết, hỗ trợ hệ miễn dịch, trị ho đàm, béo phì, viêm xoang.", contra:"", zone:"trán cao", tags:["Đàm thấp","Miễn dịch","Béo phì","Ho đàm"], x:228, y:175 },
+  104: { name:"Huyệt 104", coord:"{F, XI}", pos:"Má dưới ngoài", fx:"Điều hòa tiêu hóa.", contra:"", zone:"má dưới", tags:["Tiêu hóa"], x:185, y:425 },
+  106: { name:"Huyệt 106", coord:"{D, III}", pos:"Trán giữa cao", fx:"Giáng khí mạnh, hạ huyết áp, trị chóng mặt, an thần.", contra:"", zone:"trán", tags:["Giáng khí","Hạ áp","Chóng mặt"], x:232, y:185 },
+  107: { name:"Huyệt 107", coord:"{D, III}", pos:"Trán, gần đường chân tóc", fx:"Điều hòa thần kinh trung ương.", contra:"", zone:"trán", tags:["Thần kinh TW"], x:240, y:178 },
+  109: { name:"Huyệt 109", coord:"{O, 4-5}", pos:"Giữa hai khóe mắt trong (ấn đường trên)", fx:"Điều hòa thần kinh, tuyến yên, trị đau đầu mãn tính, hỗ trợ nội tiết.", contra:"", zone:"ấn đường trên", tags:["Thần kinh","Tuyến yên","Đau đầu mãn"], x:250, y:205 },
+  113: { name:"Huyệt 113", coord:"{C, IX}", pos:"Cạnh mũi – môi trên, rãnh nhân trung", fx:"Bổ thận dương, điều hòa sinh dục, nội tiết, trị liệt dương, hỗ trợ tiểu đường.", contra:"", zone:"rãnh nhân trung", tags:["Bổ thận dương","Sinh dục","Tiểu đường"], x:237, y:338 },
+  120: { name:"Huyệt 120", coord:"{G, VIII}", pos:"Má, vùng cơ nhai", fx:"Thông khí huyết, điều hòa tuần hoàn.", contra:"", zone:"má", tags:["Tuần hoàn"], x:310, y:370 },
+  124: { name:"Huyệt 124", coord:"{F, II}", pos:"Góc trán – thái dương, gần chân tóc", fx:"Giáng khí mạnh, hạ huyết áp. Huyệt quan trọng trong Bộ Giáng.", contra:"", zone:"thái dương trên", tags:["Giáng khí","Hạ áp","Bộ Giáng"], x:160, y:175 },
+  127: { name:"Huyệt 127", coord:"{O, XI}", pos:"Giữa môi dưới, điểm chính giữa", fx:"An thần, bổ huyết, điều hòa tim mạch, bồi bổ cơ thể – một trong Tứ Đại Huyệt.", contra:"", zone:"môi dưới", tags:["An thần","Bổ huyết","Tứ Đại Huyệt","Tim mạch"], x:250, y:390 },
+  129: { name:"Huyệt 129", coord:"{J, IV}", pos:"Thái dương dưới lông mày đuôi", fx:"Điều hòa thần kinh đầu mặt.", contra:"", zone:"thái dương", tags:["Thần kinh mặt"], x:143, y:222 },
+  130: { name:"Huyệt 130", coord:"{K, V}", pos:"Phía ngoài đuôi mắt", fx:"Trị bệnh mắt, thông khí huyết vùng đầu.", contra:"", zone:"đuôi mắt", tags:["Mắt","Đầu"], x:115, y:260 },
+  131: { name:"Huyệt 131", coord:"{J, V}", pos:"Thái dương ngang mắt", fx:"Thông khí, trị đau thái dương.", contra:"", zone:"thái dương", tags:["Thái dương","Đau đầu"], x:128, y:265 },
+  132: { name:"Huyệt 132", coord:"{K, VIII}", pos:"Vùng dưới hàm, góc ngoài", fx:"Thông khí huyết vùng cổ, trị đau cổ.", contra:"", zone:"dưới hàm", tags:["Đau cổ","Thông khí"], x:110, y:380 },
+  143: { name:"Huyệt 143", coord:"{O, hàm dưới}", pos:"Xương hàm dưới, điểm chính giữa", fx:"Điều hòa ruột già, thông đại tiện, giáng khí.", contra:"", zone:"xương hàm", tags:["Ruột già","Đại tiện","Giáng khí"], x:250, y:435 },
+  145: { name:"Huyệt 145", coord:"{E, VIII}", pos:"Vùng cạnh mũi trên", fx:"Thông khí, điều hòa hô hấp.", contra:"", zone:"cạnh mũi", tags:["Hô hấp"], x:222, y:296 },
+  156: { name:"Huyệt 156", coord:"{E, XI}", pos:"Má dưới gần miệng", fx:"Tiêu viêm, trị mụn nhọt, điều hòa da, bổ âm huyết.", contra:"", zone:"má dưới", tags:["Tiêu viêm","Da","Bổ âm huyết"], x:206, y:420 },
+  157: { name:"Huyệt 157", coord:"{D, XII}", pos:"Cằm, góc cằm", fx:"Điều hòa sinh dục – tiết niệu.", contra:"", zone:"cằm", tags:["Sinh dục","Tiết niệu"], x:228, y:450 },
+  159: { name:"Huyệt 159", coord:"{E, XI}", pos:"Má dưới gần cằm", fx:"Điều hòa tuần hoàn, hỗ trợ thận.", contra:"", zone:"má dưới", tags:["Tuần hoàn","Thận"], x:210, y:428 },
+  162: { name:"Huyệt 162", coord:"{O, VIII-IX}", pos:"Đỉnh nhân trung", fx:"Cấp cứu ngất, điều hòa thần kinh.", contra:"", zone:"nhân trung", tags:["Cấp cứu","Thần kinh"], x:250, y:343 },
+  163: { name:"Huyệt 163", coord:"{O, IX}", pos:"Chân mũi, giữa", fx:"Điều hòa nội tiết, đường huyết.", contra:"", zone:"chân mũi", tags:["Nội tiết","Đường huyết"], x:250, y:322 },
+  171: { name:"Huyệt 171", coord:"{E, VIII}", pos:"Cạnh mũi giữa", fx:"Thông khí huyết.", contra:"", zone:"cạnh mũi", tags:["Thông khí"], x:226, y:308 },
+  173: { name:"Huyệt 173", coord:"{O, hàm}", pos:"Điểm giữa hàm dưới (cằm trước)", fx:"Điều hòa toàn thân, giáng khí.", contra:"", zone:"cằm trước", tags:["Giáng khí","Điều hòa"], x:250, y:442 },
+  175: { name:"Huyệt 175", coord:"{C, II}", pos:"Trán cao bên, ngang lông mày", fx:"Điều hòa thần kinh, an thần.", contra:"", zone:"trán bên", tags:["Thần kinh","An thần"], x:245, y:172 },
+  177: { name:"Huyệt 177", coord:"{J, III}", pos:"Thái dương trên, gần chân tóc", fx:"Điều hòa tuần hoàn não, trị đau đầu mạn.", contra:"", zone:"thái dương", tags:["Tuần hoàn não","Đau đầu mạn"], x:150, y:197 },
+  178: { name:"Huyệt 178", coord:"{D, VIII}", pos:"Vùng má, ngang mũi", fx:"Điều hòa tuần hoàn.", contra:"", zone:"má", tags:["Tuần hoàn"], x:222, y:306 },
+  179: { name:"Huyệt 179", coord:"{D, IV-V}", pos:"Dưới lông mày, điểm trong", fx:"Điều hòa bạch huyết, hệ miễn dịch.", contra:"", zone:"dưới lông mày", tags:["Bạch huyết","Miễn dịch"], x:222, y:226 },
+  180: { name:"Huyệt 180", coord:"{L, IV-V}", pos:"Thái dương phía ngoài", fx:"Thông khí huyết vùng thái dương, giảm đau đầu.", contra:"", zone:"thái dương", tags:["Thái dương","Đau đầu"], x:110, y:262 },
+  183: { name:"Huyệt 183", coord:"{D, V}", pos:"Góc mắt trong (khóe mắt trong)", fx:"Trị bệnh mắt, thông khí huyết.", contra:"", zone:"khóe mắt", tags:["Mắt","Thông khí"], x:222, y:240 },
+  184: { name:"Huyệt 184", coord:"{C, VI}", pos:"Dưới mắt, vùng quầng thâm mắt", fx:"Điều hòa hệ hô hấp, trị viêm xoang, phổi, thông khí huyết.", contra:"", zone:"dưới mắt", tags:["Hô hấp","Viêm xoang","Phổi"], x:224, y:262 },
+  185: { name:"Huyệt 185", coord:"{K, II}", pos:"Thái dương cao gần chân tóc", fx:"Điều hòa thần kinh, trị đau đầu mạn.", contra:"", zone:"thái dương", tags:["Thần kinh","Đau đầu mạn"], x:128, y:175 },
+  188: { name:"Huyệt 188", coord:"{D, IV-V}", pos:"Vùng mắt trong", fx:"Điều hòa hệ bạch huyết, miễn dịch.", contra:"", zone:"mắt trong", tags:["Bạch huyết","Miễn dịch"], x:230, y:230 },
+  189: { name:"Huyệt 189", coord:"{C, VI}", pos:"Dưới mắt ngoài, gò má trên", fx:"Trừ đàm, điều hòa hô hấp, bổ phổi, trị ho mạn.", contra:"", zone:"dưới mắt ngoài", tags:["Ho mạn","Phổi","Đàm"], x:230, y:264 },
+  191: { name:"Huyệt 191", coord:"{L, II}", pos:"Thái dương cao, gần chân tóc", fx:"Điều hòa thần kinh đầu.", contra:"", zone:"thái dương cao", tags:["Thần kinh đầu"], x:120, y:165 },
+  195: { name:"Huyệt 195", coord:"{K, III}", pos:"Thái dương giữa", fx:"Điều hòa tuần hoàn não.", contra:"", zone:"thái dương", tags:["Tuần hoàn não"], x:135, y:193 },
+  196: { name:"Huyệt 196", coord:"{D, V}", pos:"Giữa dưới mắt, huyệt Thừa Khấp", fx:"Điều hòa bạch huyết vùng ngực.", contra:"", zone:"dưới mắt", tags:["Bạch huyết","Ngực"], x:226, y:250 },
+  197: { name:"Huyệt 197", coord:"{C, II}", pos:"Trán bên cao", fx:"An thần, điều hòa thần kinh.", contra:"", zone:"trán", tags:["An thần","Thần kinh"], x:236, y:172 },
+  209: { name:"Huyệt 209", coord:"{H, V}", pos:"Thái dương trước tai, vùng sương mai", fx:"Trị ù tai, điếc, đau đầu vùng thái dương, điều hòa tai.", contra:"", zone:"thái dương trước tai", tags:["Ù tai","Điếc","Đau đầu"], x:108, y:278 },
+  210: { name:"Huyệt 210", coord:"{G, I}", pos:"Vùng thái dương cao, gần chân tóc", fx:"Điều hòa thần kinh đầu, trị đau nửa đầu, tuần hoàn não.", contra:"", zone:"thái dương cao", tags:["Thần kinh đầu","Đau nửa đầu","Tuần hoàn não"], x:148, y:162 },
+  215: { name:"Huyệt 215", coord:"{J, III}", pos:"Thái dương giữa", fx:"Điều hòa thần kinh mặt.", contra:"", zone:"thái dương", tags:["Thần kinh mặt"], x:142, y:193 },
+  216: { name:"Huyệt 216", coord:"{H, IV}", pos:"Thái dương, ngang đuôi lông mày", fx:"Trị đau thái dương, nhức đầu một bên.", contra:"", zone:"thái dương", tags:["Đau thái dương","Đau đầu một bên"], x:128, y:218 },
+  217: { name:"Huyệt 217", coord:"{J, IV-V}", pos:"Vùng má cao, dưới thái dương", fx:"Trị đau khớp thái dương hàm, nhức răng.", contra:"", zone:"má cao", tags:["Khớp hàm","Nhức răng"], x:127, y:240 },
+  218: { name:"Huyệt 218", coord:"{K, IV}", pos:"Gò má ngoài, đầu lông mày đuôi", fx:"Trị đau hàm, răng, xương gò má, đau mặt.", contra:"", zone:"gò má ngoài", tags:["Đau hàm","Răng","Gò má"], x:120, y:228 },
+  219: { name:"Huyệt 219", coord:"{E, I}", pos:"Trán cao gần chân tóc", fx:"Điều hòa thần kinh, an thần.", contra:"", zone:"trán cao", tags:["An thần","Thần kinh"], x:236, y:155 },
+  222: { name:"Huyệt 222", coord:"{F, X}", pos:"Má dưới, ngang miệng", fx:"Hạ huyết áp, giáng khí, thông đại tiện, bổ âm.", contra:"", zone:"má dưới", tags:["Hạ áp","Giáng khí","Đại tiện"], x:200, y:393 },
+  226: { name:"Huyệt 226", coord:"{E, XI}", pos:"Góc miệng ngoài dưới", fx:"Bổ âm huyết, điều hòa tuần hoàn.", contra:"", zone:"góc miệng", tags:["Bổ âm huyết","Tuần hoàn"], x:210, y:408 },
+  227: { name:"Huyệt 227", coord:"{C, XI}", pos:"Dưới góc miệng trong", fx:"Điều hòa tiêu hóa.", contra:"", zone:"dưới góc miệng", tags:["Tiêu hóa"], x:228, y:412 },
+  228: { name:"Huyệt 228", coord:"{D, X}", pos:"Góc miệng dưới, má dưới", fx:"Điều hòa dạ dày – ruột, trị buồn nôn, ói mửa.", contra:"", zone:"má dưới", tags:["Dạ dày","Buồn nôn","Ói"], x:220, y:400 },
+  229: { name:"Huyệt 229", coord:"{F, X}", pos:"Má dưới bên ngoài", fx:"Điều hòa tuần hoàn.", contra:"", zone:"má dưới", tags:["Tuần hoàn"], x:195, y:398 },
+  233: { name:"Huyệt 233", coord:"{G, VIII}", pos:"Vùng má, trước tai dưới", fx:"Điều hòa huyết áp, thông khí huyết.", contra:"", zone:"má trước tai", tags:["Huyết áp","Thông khí"], x:120, y:362 },
+  235: { name:"Huyệt 235", coord:"{C, XI}", pos:"Má dưới gần miệng trong", fx:"Tiêu bướu, trị bướu cổ, hạch, điều hòa tuyến giáp.", contra:"", zone:"má dưới", tags:["Bướu cổ","Hạch","Tuyến giáp"], x:226, y:415 },
+  236: { name:"Huyệt 236", coord:"{B, XI}", pos:"Môi dưới sát trong, điểm bên", fx:"Điều hòa dạ dày, trị loét dạ dày, bổ dạ dày.", contra:"", zone:"môi dưới", tags:["Dạ dày","Loét dạ dày"], x:236, y:410 },
+  240: { name:"Huyệt 240", coord:"{E, IV}", pos:"Đầu lông mày phía ngoài", fx:"An thần, trị mất ngủ, đau đầu, thông khí huyết.", contra:"", zone:"đầu lông mày ngoài", tags:["An thần","Mất ngủ","Đau đầu"], x:206, y:214 },
+  243: { name:"Huyệt 243", coord:"{G, VIII}", pos:"Má, gò má giữa", fx:"Điều hòa tuần hoàn, thông khí huyết.", contra:"", zone:"má", tags:["Tuần hoàn","Thông khí"], x:135, y:368 },
+  253: { name:"Huyệt 253", coord:"{cung hàm}", pos:"Xương ổ răng hàm dưới", fx:"Trị nhức răng, viêm lợi, đau xương hàm.", contra:"", zone:"xương hàm", tags:["Nhức răng","Viêm lợi"], x:236, y:468 },
+  254: { name:"Huyệt 254", coord:"{D, XII}", pos:"Cằm dưới bên", fx:"Điều hòa sinh dục.", contra:"", zone:"cằm dưới", tags:["Sinh dục"], x:238, y:458 },
+  255: { name:"Huyệt 255", coord:"{C, XII}", pos:"Cằm dưới trong", fx:"Điều hòa tiêu hóa.", contra:"", zone:"cằm", tags:["Tiêu hóa"], x:244, y:455 },
+  256: { name:"Huyệt 256", coord:"{D, XII}", pos:"Cằm dưới ngoài", fx:"Điều hòa sinh dục – tiết niệu.", contra:"", zone:"cằm", tags:["Sinh dục","Tiết niệu"], x:230, y:460 },
+  257: { name:"Huyệt 257", coord:"{E, XII}", pos:"Cằm dưới bên ngoài", fx:"Điều hòa hệ tiết niệu.", contra:"", zone:"cằm", tags:["Tiết niệu"], x:218, y:460 },
+  265: { name:"Huyệt 265", coord:"{C, IV}", pos:"Giữa lông mày, điểm cao hơn", fx:"An thần, trị đau đầu trán.", contra:"", zone:"lông mày", tags:["An thần","Đau đầu trán"], x:230, y:208 },
+  267: { name:"Huyệt 267", coord:"{J, IV}", pos:"Gò má, vùng xoang hàm", fx:"Trị đau gò má, xoang hàm, thần kinh V.", contra:"", zone:"gò má", tags:["Xoang hàm","Thần kinh V","Đau gò má"], x:135, y:228 },
+  268: { name:"Huyệt 268", coord:"{I, IV}", pos:"Đuôi mắt – gò má giao nhau", fx:"Trị đau mắt, gò má, xoang, thần kinh V.", contra:"", zone:"đuôi mắt gò má", tags:["Đau mắt","Xoang","Gò má"], x:135, y:237 },
+  269: { name:"Huyệt 269", coord:"{L, VII}", pos:"Mang tai, trước tai giữa", fx:"Điều hòa tuyến nước bọt, trị ù tai, thông khí.", contra:"", zone:"mang tai", tags:["Nước bọt","Ù tai","Thông khí"], x:98, y:342 },
+  270: { name:"Huyệt 270", coord:"{L, X}", pos:"Góc hàm, dưới tai", fx:"Trị đau hàm, liệt mặt, co thắt cơ mặt, thông kinh lạc.", contra:"", zone:"góc hàm", tags:["Đau hàm","Liệt mặt","Co cơ mặt"], x:98, y:398 },
+  274: { name:"Huyệt 274", coord:"{K, VIII}", pos:"Dưới hàm ngoài", fx:"Thông khí huyết vùng cổ, trị đau cổ.", contra:"", zone:"dưới hàm", tags:["Đau cổ","Thông khí"], x:110, y:378 },
+  276: { name:"Huyệt 276", coord:"{K, VIII}", pos:"Dưới hàm trong", fx:"Thông khí huyết vùng cổ.", contra:"", zone:"dưới hàm", tags:["Cổ","Thông khí"], x:120, y:374 },
+  278: { name:"Huyệt 278", coord:"{L, II}", pos:"Thái dương cao, góc chân tóc", fx:"Điều hòa thần kinh đầu.", contra:"", zone:"thái dương", tags:["Thần kinh đầu"], x:118, y:155 },
+  279: { name:"Huyệt 279", coord:"{L, VIII}", pos:"Góc hàm dưới trước tai", fx:"Trị đau họng, viêm hạch cổ, thông khí.", contra:"", zone:"góc hàm dưới", tags:["Đau họng","Hạch cổ","Thông khí"], x:100, y:358 },
+  283: { name:"Huyệt 283", coord:"{E, V}", pos:"Dưới mắt, cạnh mũi trên", fx:"Điều hòa bạch huyết, trị phù nề.", contra:"", zone:"dưới mắt", tags:["Bạch huyết","Phù nề"], x:220, y:255 },
+  285: { name:"Huyệt 285", coord:"{B, VII}", pos:"Giữa sống mũi, điểm cao", fx:"Thông mũi, trị viêm xoang, nghẹt mũi.", contra:"", zone:"sống mũi", tags:["Viêm xoang","Thông mũi"], x:250, y:262 },
+  286: { name:"Huyệt 286", coord:"{C, XI}", pos:"Môi dưới gần miệng, bên trái phải", fx:"Điều hòa đại tràng, trị táo bón.", contra:"", zone:"môi dưới", tags:["Đại tràng","Táo bón"], x:232, y:418 },
+  287: { name:"Huyệt 287", coord:"{C, IX}", pos:"Rãnh mũi miệng, điểm dưới", fx:"Điều hòa dạ dày, trị đau dạ dày, loét dạ dày.", contra:"", zone:"rãnh mũi miệng", tags:["Dạ dày","Loét dạ dày"], x:228, y:330 },
+  288: { name:"Huyệt 288", coord:"{C, IX}", pos:"Rãnh mũi miệng", fx:"Hỗ trợ tiêu hóa.", contra:"", zone:"rãnh mũi miệng", tags:["Tiêu hóa"], x:232, y:332 },
+  290: { name:"Huyệt 290", coord:"{D, VII}", pos:"Đầu mũi – cánh mũi ngoài", fx:"Trừ đàm, điều hòa hô hấp, bổ phổi, trị suyễn. Huyệt quan trọng trong Bổ Âm Huyết.", contra:"", zone:"đầu mũi", tags:["Bổ phổi","Hen suyễn","Đàm","Bổ âm"], x:240, y:306 },
+  292: { name:"Huyệt 292", coord:"{E, XII}", pos:"Cằm bên", fx:"Điều hòa sinh dục.", contra:"", zone:"cằm bên", tags:["Sinh dục"], x:220, y:450 },
+  293: { name:"Huyệt 293", coord:"{F, XII}", pos:"Cằm ngoài bên", fx:"Điều hòa tiết niệu.", contra:"", zone:"cằm ngoài", tags:["Tiết niệu"], x:208, y:450 },
+  300: { name:"Huyệt 300", coord:"{G, I}", pos:"Thái dương – chân tóc phía trên", fx:"Chống run rẩy, điều hòa thần kinh vận động, hỗ trợ Parkinson, thăng khí.", contra:"", zone:"chân tóc", tags:["Run rẩy","Parkinson","Thần kinh vận động","Thăng khí"], x:148, y:158 },
+  301: { name:"Huyệt 301", coord:"{F, I}", pos:"Trán cao bên, chân tóc", fx:"Điều hòa thần kinh.", contra:"", zone:"trán cao", tags:["Thần kinh"], x:162, y:162 },
+  302: { name:"Huyệt 302", coord:"{E, I}", pos:"Trán cao", fx:"Điều hòa thần kinh.", contra:"", zone:"trán", tags:["Thần kinh"], x:178, y:160 },
+  303: { name:"Huyệt 303", coord:"{D, I}", pos:"Trán cao gần giữa", fx:"An thần, điều hòa thần kinh.", contra:"", zone:"trán giữa cao", tags:["An thần","Thần kinh"], x:200, y:158 },
+  305: { name:"Huyệt 305", coord:"{G, X}", pos:"Má dưới bên ngoài", fx:"Điều hòa hệ tiết niệu, bổ thận.", contra:"", zone:"má dưới ngoài", tags:["Tiết niệu","Bổ thận"], x:140, y:400 },
+  310: { name:"Huyệt 310", coord:"{E, III}", pos:"Trán bên, ngang lông mày", fx:"Điều hòa tuần hoàn não.", contra:"", zone:"trán bên", tags:["Tuần hoàn não"], x:218, y:190 },
+  312: { name:"Huyệt 312", coord:"{D, IV-V}", pos:"Vùng mắt trong", fx:"Chống nghẽn, thông khí huyết, trị đau mắt.", contra:"", zone:"mắt trong", tags:["Đau mắt","Thông khí","Chống nghẹt"], x:224, y:237 },
+  319: { name:"Huyệt 319", coord:"{J, III}", pos:"Thái dương trên", fx:"Điều hòa thần kinh đầu.", contra:"", zone:"thái dương", tags:["Thần kinh"], x:143, y:192 },
+  324: { name:"Huyệt 324", coord:"{J, III}", pos:"Gò má cao, vùng xương gò má", fx:"Điều hòa thần kinh mặt, trị liệt mặt.", contra:"", zone:"gò má", tags:["Liệt mặt","Thần kinh mặt"], x:143, y:200 },
+  329: { name:"Huyệt 329", coord:"{B, 0}", pos:"Trán cao giữa, gần chân tóc", fx:"Điều hòa thần kinh đỉnh đầu.", contra:"", zone:"trán giữa cao", tags:["Thần kinh đỉnh"], x:248, y:150 },
+  330: { name:"Huyệt 330", coord:"{C, VI}", pos:"Dưới mắt, ngang gò má trên", fx:"Điều hòa hô hấp, phổi, trị ho mạn.", contra:"", zone:"dưới mắt", tags:["Ho mạn","Phổi","Hô hấp"], x:224, y:264 },
+  332: { name:"Huyệt 332", coord:"{E, III}", pos:"Trán, ngang lông mày bên trong", fx:"Điều hòa thần kinh.", contra:"", zone:"trán", tags:["Thần kinh"], x:218, y:192 },
+  333: { name:"Huyệt 333", coord:"{K, II}", pos:"Thái dương cao gần đỉnh", fx:"Điều hòa thần kinh, trị đau đầu mạn.", contra:"", zone:"thái dương", tags:["Đau đầu mạn","Thần kinh"], x:133, y:175 },
+  340: { name:"Huyệt 340", coord:"{D, I}", pos:"Trán trên giữa", fx:"An thần, điều hòa thần kinh.", contra:"", zone:"trán trên", tags:["An thần","Thần kinh"], x:218, y:155 },
+  341: { name:"Huyệt 341", coord:"{E, I}", pos:"Trán trên bên", fx:"Điều hòa thần kinh.", contra:"", zone:"trán trên", tags:["Thần kinh"], x:210, y:155 },
+  347: { name:"Huyệt 347", coord:"{D, XI}", pos:"Má dưới bên trái phải", fx:"Điều hòa hệ tiêu hóa, trị đau bụng.", contra:"", zone:"má dưới", tags:["Tiêu hóa","Đau bụng"], x:226, y:423 },
+  348: { name:"Huyệt 348", coord:"{C, I}", pos:"Trán cao trong", fx:"An thần mạnh.", contra:"", zone:"trán cao", tags:["An thần"], x:234, y:152 },
+  353: { name:"Huyệt 353", coord:"{H, VI}", pos:"Má trước tai, vùng cơ thái dương hàm", fx:"Điều hòa tai, trị ù tai, điếc.", contra:"", zone:"trước tai", tags:["Tai","Ù tai","Điếc"], x:115, y:308 },
+  354: { name:"Huyệt 354", coord:"{G, VI}", pos:"Gò má giữa", fx:"Thông khí huyết, bồi bổ.", contra:"", zone:"gò má", tags:["Thông khí","Bổ"], x:130, y:305 },
+  355: { name:"Huyệt 355", coord:"{E, VI}", pos:"Dưới mắt ngoài", fx:"Điều hòa hô hấp.", contra:"", zone:"dưới mắt", tags:["Hô hấp"], x:214, y:268 },
+  356: { name:"Huyệt 356", coord:"{G, VIII}", pos:"Má trước tai dưới", fx:"Điều hòa tuần hoàn.", contra:"", zone:"má trước tai", tags:["Tuần hoàn"], x:115, y:352 },
+  357: { name:"Huyệt 357", coord:"{F, VI}", pos:"Gò má ngoài dưới mắt", fx:"Điều hòa hô hấp.", contra:"", zone:"gò má", tags:["Hô hấp"], x:143, y:303 },
+  358: { name:"Huyệt 358", coord:"{K, VI}", pos:"Gò má ngoài trước tai", fx:"Thông khí, điều hòa tuần hoàn.", contra:"", zone:"gò má ngoài", tags:["Thông khí","Tuần hoàn"], x:115, y:295 },
+  360: { name:"Huyệt 360", coord:"{H, III}", pos:"Thái dương, giữa", fx:"Điều hòa thần kinh đầu.", contra:"", zone:"thái dương", tags:["Thần kinh"], x:118, y:195 },
+  364: { name:"Huyệt 364", coord:"{K, II}", pos:"Thái dương trên", fx:"Điều hòa thần kinh, trị đau đầu.", contra:"", zone:"thái dương", tags:["Thần kinh","Đau đầu"], x:132, y:178 },
+  365: { name:"Huyệt 365", coord:"{O, XII}", pos:"Cằm dưới giữa", fx:"Điều hòa sinh dục, trị kinh nguyệt không đều.", contra:"", zone:"cằm dưới", tags:["Sinh dục","Kinh nguyệt"], x:250, y:457 },
+  370: { name:"Huyệt 370", coord:"{H, VIII}", pos:"Má trước tai, vùng tai giữa", fx:"Trị đau tai, viêm tai giữa.", contra:"", zone:"trước tai", tags:["Đau tai","Viêm tai"], x:113, y:368 },
+  377: { name:"Huyệt 377", coord:"{D, 0}", pos:"Trán cao chân tóc giữa", fx:"Điều hòa thần kinh.", contra:"", zone:"chân tóc", tags:["Thần kinh"], x:240, y:148 },
+  379: { name:"Huyệt 379", coord:"{B, 0}", pos:"Chân tóc giữa", fx:"Điều hòa thần kinh đỉnh đầu.", contra:"", zone:"chân tóc", tags:["Thần kinh đỉnh"], x:250, y:145 },
+  399: { name:"Huyệt 399", coord:"{D, 1}", pos:"Trán cao bên, gần chân tóc", fx:"Điều hòa thần kinh.", contra:"", zone:"trán", tags:["Thần kinh"], x:232, y:158 },
+  401: { name:"Huyệt 401", coord:"{O, 0-1}", pos:"Giữa trán cao, gần chân tóc", fx:"An thần, điều hòa thần kinh trung ương.", contra:"", zone:"trán cao", tags:["An thần","Thần kinh TW"], x:250, y:152 },
+  405: { name:"Huyệt 405", coord:"{C, II}", pos:"Trán cao bên trong", fx:"Điều hòa thần kinh.", contra:"", zone:"trán", tags:["Thần kinh"], x:234, y:168 },
+  421: { name:"Huyệt 421", coord:"{E, II}", pos:"Trán bên cao", fx:"Điều hòa tuần hoàn não.", contra:"", zone:"trán bên", tags:["Tuần hoàn não"], x:222, y:172 },
+  422: { name:"Huyệt 422", coord:"{E, II}", pos:"Trán bên cao ngoài", fx:"Điều hòa thần kinh.", contra:"", zone:"trán bên", tags:["Thần kinh"], x:215, y:170 },
+  423: { name:"Huyệt 423", coord:"{E, II}", pos:"Trán bên cao", fx:"Điều hòa thần kinh.", contra:"", zone:"trán bên", tags:["Thần kinh"], x:228, y:168 },
+  428: { name:"Huyệt 428", coord:"{K, 3}", pos:"Thái dương ngoài cao", fx:"Điều hòa thần kinh đầu mặt.", contra:"", zone:"thái dương", tags:["Thần kinh đầu mặt"], x:133, y:195 },
+  432: { name:"Huyệt 432", coord:"{G, VI}", pos:"Thái dương trước tai", fx:"Điều hòa tai, thần kinh vùng tai.", contra:"", zone:"thái dương trước tai", tags:["Tai","Thần kinh"], x:122, y:300 },
+  437: { name:"Huyệt 437", coord:"{H-a, 8-9}", pos:"Vùng dưới tai sau", fx:"Điều hòa hệ thính giác, trị ù tai.", contra:"", zone:"dưới tai", tags:["Thính giác","Ù tai"], x:118, y:375 },
+  458: { name:"Huyệt 458", coord:"{H, 2-3}", pos:"Thái dương cao bên", fx:"Điều hòa thần kinh đầu.", contra:"", zone:"thái dương", tags:["Thần kinh"], x:130, y:188 },
+  461: { name:"Huyệt 461", coord:"{L, XI}", pos:"Góc hàm dưới, dưới tai", fx:"Trị viêm hạch cổ, đau hàm, thông khí.", contra:"", zone:"góc hàm", tags:["Hạch cổ","Đau hàm","Thông khí"], x:100, y:415 },
+  467: { name:"Huyệt 467", coord:"{E, VII}", pos:"Cạnh mũi giữa", fx:"Thông mũi, xoang.", contra:"", zone:"cạnh mũi", tags:["Thông mũi","Xoang"], x:224, y:300 },
+  477: { name:"Huyệt 477", coord:"{BC, VII-VIII}", pos:"Cánh mũi – sườn mũi", fx:"Thông khí huyết, bồi bổ.", contra:"", zone:"cánh mũi", tags:["Thông khí","Bổ"], x:242, y:302 },
+  481: { name:"Huyệt 481", coord:"{GH, VII-VIII}", pos:"Má trước tai, ngang chân mũi", fx:"Điều hòa tuyến nước bọt, hỗ trợ tuyến tụy, trị tiểu đường.", contra:"", zone:"má trước tai", tags:["Tuyến nước bọt","Tụy","Tiểu đường"], x:116, y:348 },
+  491: { name:"Huyệt 491", coord:"{E, VII}", pos:"Cánh mũi ngoài", fx:"Thông xoang, trị viêm xoang mạn.", contra:"", zone:"cánh mũi ngoài", tags:["Viêm xoang mạn","Thông xoang"], x:270, y:300 },
+  505: { name:"Huyệt 505", coord:"{C, V-VI}", pos:"Dưới mắt trong, gần mũi", fx:"Điều hòa hệ hô hấp, trị viêm phế quản mạn.", contra:"", zone:"dưới mắt", tags:["Hô hấp","Viêm phế quản"], x:232, y:260 },
+  511: { name:"Huyệt 511", coord:"{E, IX-X}", pos:"Rãnh mũi miệng dưới – má", fx:"Điều hòa tiêu hóa, trị đầy hơi.", contra:"", zone:"rãnh mũi miệng dưới", tags:["Đầy hơi","Tiêu hóa"], x:214, y:340 },
+  521: { name:"Huyệt 521", coord:"{O, d12}", pos:"Cằm dưới chính giữa", fx:"Điều hòa hệ sinh dục.", contra:"", zone:"cằm dưới", tags:["Sinh dục"], x:250, y:462 },
+  556: { name:"Huyệt 556", coord:"{O, tr0}", pos:"Chân tóc trán cao bên trái", fx:"Điều hòa thần kinh trung ương, trị đau đầu mạn, mất ngủ.", contra:"", zone:"chân tóc trán", tags:["Thần kinh TW","Đau đầu mạn","Mất ngủ"], x:238, y:145 },
+  557: { name:"Huyệt 557", coord:"{O, tr0}", pos:"Chân tóc trán giữa", fx:"Điều hòa thần kinh trung ương, an thần.", contra:"", zone:"chân tóc trán giữa", tags:["Thần kinh TW","An thần"], x:250, y:142 },
+  558: { name:"Huyệt 558", coord:"{G, 0}", pos:"Chân tóc thái dương bên", fx:"Điều hòa thần kinh.", contra:"", zone:"chân tóc thái dương", tags:["Thần kinh"], x:140, y:145 },
+  559: { name:"Huyệt 559", coord:"{H, 0}", pos:"Chân tóc thái dương", fx:"Điều hòa thần kinh.", contra:"", zone:"chân tóc", tags:["Thần kinh"], x:130, y:145 },
+  560: { name:"Huyệt 560", coord:"{E, 0}", pos:"Chân tóc trán bên cao", fx:"Điều hòa thần kinh.", contra:"", zone:"chân tóc trán", tags:["Thần kinh"], x:158, y:142 },
+  561: { name:"Huyệt 561", coord:"{H, 2-3}", pos:"Chân tóc thái dương", fx:"Điều hòa thần kinh.", contra:"", zone:"chân tóc", tags:["Thần kinh"], x:137, y:178 },
+  564: { name:"Huyệt 564", coord:"{L, I}", pos:"Chân tóc góc trán ngoài", fx:"Điều hòa thần kinh.", contra:"", zone:"chân tóc ngoài", tags:["Thần kinh"], x:118, y:150 },
+  565: { name:"Huyệt 565", coord:"{D, 6}", pos:"Chân tóc trán giữa bên", fx:"Điều hòa thần kinh.", contra:"", zone:"chân tóc trán", tags:["Thần kinh"], x:243, y:145 },
+  630: { name:"Huyệt 630", coord:"{BC, 8-9}", pos:"Cánh mũi – rãnh môi trên", fx:"Điều hòa tuyến nước bọt, hệ tiêu hóa, hỗ trợ đường huyết.", contra:"", zone:"cánh mũi rãnh môi", tags:["Tuyến nước bọt","Tiêu hóa","Đường huyết"], x:242, y:318 },
+};
+
+// Disease groups
+const DISEASES = [
+  {
+    id:"thang", icon:"⬆️", name:"Bộ Thăng (Tăng lực, Tăng áp)",
+    desc:"Thăng khí, tăng huyết áp, tăng sinh lực, bồi bổ cơ thể. Dùng khi huyết áp thấp, mệt mỏi, suy nhược.",
+    points:[127,50,19,37,1,73,189,103,300,0]
+  },
+  {
+    id:"giang", icon:"⬇️", name:"Bộ Giáng (Hạ áp, An thần)",
+    desc:"Giáng khí, hạ huyết áp, an thần. Dùng khi huyết áp cao, căng thẳng, nóng bức.",
+    points:[124,106,34,26,61,3,143,39,14,222,85,156,87]
+  },
+  {
+    id:"amhuyet", icon:"🩸", name:"Bổ Âm Huyết",
+    desc:"Bổ âm, bổ huyết, nuôi dưỡng cơ thể. Dùng khi thiếu máu, khô da, chóng mặt do thiếu máu.",
+    points:[22,127,63,17,113,7,50,19,39,37,1,290,0]
+  },
+  {
+    id:"haha", icon:"💉", name:"Hạ Huyết Áp",
+    desc:"Trị huyết áp cao, đau đầu do huyết áp, chóng mặt.",
+    points:[0,106,124,34,26,3,19,222]
+  },
+  {
+    id:"taha", icon:"📈", name:"Tăng Huyết Áp (huyết áp thấp)",
+    desc:"Trị huyết áp thấp, mệt mỏi, thiếu lực.",
+    points:[1,50,19,37,127,73]
+  },
+  {
+    id:"matngU", icon:"😴", name:"Mất Ngủ",
+    desc:"An thần, điều hòa thần kinh, giúp ngủ ngon.",
+    points:[34,50,45,240,65,127,0]
+  },
+  {
+    id:"dadday", icon:"🍵", name:"Đau Dạ Dày",
+    desc:"Điều hòa dạ dày, giảm đau, trị viêm loét dạ dày.",
+    points:[17,75,287,41,236,7]
+  },
+  {
+    id:"xoang", icon:"👃", name:"Viêm Xoang",
+    desc:"Thông xoang, tiêu viêm, trị viêm xoang mạn.",
+    points:[19,39,184,491,285,21,103]
+  },
+  {
+    id:"tieudg", icon:"🍬", name:"Tiểu Đường",
+    desc:"Điều hòa đường huyết, hỗ trợ tuyến tụy và nội tiết.",
+    points:[26,8,20,63,7,113,17,290,235,189,103,481]
+  },
+  {
+    id:"dalung", icon:"🦴", name:"Đau Lưng – Cột Sống",
+    desc:"Giảm đau lưng, điều hòa cột sống, thông khí huyết vùng lưng.",
+    points:[1,100,34,290,156,39]
+  },
+  {
+    id:"cainghen", icon:"🚭", name:"Cai Nghiện",
+    desc:"An thần, giải độc, điều hòa thần kinh hỗ trợ cai nghiện.",
+    points:[34,50,26,0,19,127]
+  }
+];
+
+// ====================== SVG MAP ======================
+const svg = document.getElementById('acupointsSVG');
+let activePoint = null;
+let highlightedSet = new Set();
+
+function renderPoints() {
+  svg.innerHTML = '';
+  Object.entries(POINTS).forEach(([num, p]) => {
+    const n = parseInt(num);
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.classList.add('acupoint');
+    g.dataset.num = n;
+
+    // Draw symmetric points (left+right where x!=250)
+    const xs = p.x === 250 ? [250] : [p.x, 500-p.x];
+    xs.forEach((cx, idx) => {
+      const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      circle.setAttribute('cx', cx);
+      circle.setAttribute('cy', p.y);
+      circle.setAttribute('r', 8);
+      g.appendChild(circle);
+
+      if (xs.length === 1 || idx === 0) {
+        const text = document.createElementNS('http://www.w3.org/2000/svg','text');
+        text.setAttribute('x', cx);
+        text.setAttribute('y', p.y);
+        text.textContent = n;
+        g.appendChild(text);
+      }
+    });
+
+    g.addEventListener('click', () => selectPoint(n));
+    g.addEventListener('mouseenter', (e) => showTooltip(e, p, n));
+    g.addEventListener('mouseleave', hideTooltip);
+    svg.appendChild(g);
+  });
+  updatePointColors();
+}
+
+function selectPoint(num) {
+  activePoint = num;
+  showPointInfo(num);
+  updatePointColors();
+  // Switch to map tab
+  switchTab('map-tab', document.querySelector('.tab-btn'));
+}
+
+function showPointInfo(num) {
+  const p = POINTS[num];
+  if (!p) return;
+  const panel = document.getElementById('pointInfoPanel');
+  panel.innerHTML = `
+    <div class="point-detail">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+        <div class="point-number">${num}</div>
+        <div class="point-meta">
+          <h3>${p.name}</h3>
+          <div class="coords">📍 ${p.coord} · ${p.zone}</div>
+        </div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">Vị trí</div>
+        <div class="detail-value">${p.pos}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-label">Tác dụng</div>
+        <div class="detail-value">${p.fx}</div>
+      </div>
+      ${p.contra ? `<div class="detail-section">
+        <div class="detail-label" style="color:#c0392b">⚠ Chống chỉ định</div>
+        <div class="detail-value contraindication">${p.contra}</div>
+      </div>` : ''}
+      <div class="detail-section">
+        <div class="detail-label">Nhóm tác dụng</div>
+        <div class="tag-group">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>`;
+}
+
+function updatePointColors() {
+  document.querySelectorAll('.acupoint').forEach(g => {
+    const n = parseInt(g.dataset.num);
+    g.classList.remove('active','highlighted');
+    if (n === activePoint) g.classList.add('active');
+    else if (highlightedSet.has(n)) g.classList.add('highlighted');
+  });
+}
+
+function showTooltip(e, p, num) {
+  const tt = document.getElementById('tooltip');
+  tt.innerHTML = `<strong>Huyệt ${num}</strong><br>${p.pos}<br><em style="font-size:0.75rem;color:#d4b896">${p.fx.substring(0,60)}...</em>`;
+  tt.classList.add('show');
+  moveTip(e);
+}
+function hideTooltip() { document.getElementById('tooltip').classList.remove('show'); }
+document.addEventListener('mousemove', moveTip);
+function moveTip(e) {
+  const tt = document.getElementById('tooltip');
+  tt.style.left = (e.clientX+14)+'px';
+  tt.style.top = (e.clientY-10)+'px';
+}
+
+// ====================== TABS ======================
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => { p.style.display='none'; p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  const panel = document.getElementById(id);
+  panel.style.display = 'block';
+  panel.classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ====================== DISEASE LIST ======================
+function renderDiseases() {
+  const list = document.getElementById('diseaseList');
+  list.innerHTML = DISEASES.map(d => `
+    <div class="disease-item" id="di-${d.id}">
+      <div class="disease-header" onclick="toggleDisease('${d.id}', this)">
+        <span class="disease-icon">${d.icon}</span>
+        <span class="disease-name">${d.name}</span>
+        <span class="disease-count">${d.points.length} huyệt</span>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="disease-body" id="db-${d.id}">
+        <div class="disease-desc">${d.desc}</div>
+        <div class="point-chips">
+          ${d.points.map(n => `<button class="point-chip" onclick="selectAndView(${n})">${n}</button>`).join('')}
+        </div>
+        <button class="highlight-btn" id="hlbtn-${d.id}" onclick="highlightGroup('${d.id}')">
+          🗺️ Highlight trên bản đồ
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+function toggleDisease(id, header) {
+  header.classList.toggle('open');
+  const body = document.getElementById('db-'+id);
+  body.classList.toggle('open');
+}
+
+function selectAndView(num) {
+  selectPoint(num);
+  // Switch to map tab visually
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.remove('active');
+    if(i===0) b.classList.add('active');
+  });
+  document.querySelectorAll('.tab-panel').forEach(p => { p.style.display='none'; });
+  document.getElementById('map-tab').style.display='block';
+}
+
+let activeHL = null;
+function highlightGroup(id) {
+  const d = DISEASES.find(x => x.id===id);
+  if (!d) return;
+  if (activeHL === id) {
+    highlightedSet.clear();
+    activeHL = null;
+    document.querySelectorAll('.highlight-btn').forEach(b => b.classList.remove('active-hl'));
+  } else {
+    highlightedSet = new Set(d.points);
+    activeHL = id;
+    document.querySelectorAll('.highlight-btn').forEach(b => b.classList.remove('active-hl'));
+    document.getElementById('hlbtn-'+id).classList.add('active-hl');
+    // Show in right panel
+    document.getElementById('activeGroupInfo').innerHTML = `<strong>${d.icon} ${d.name}</strong><br>${d.desc}`;
+    document.getElementById('activeGroupChips').innerHTML = d.points.map(n =>
+      `<button class="point-chip" onclick="selectPoint(${n})">${n}</button>`
+    ).join('');
+  }
+  updatePointColors();
+  // Switch map tab
+  document.querySelectorAll('.tab-btn').forEach((b,i) => { b.classList.remove('active'); if(i===0) b.classList.add('active'); });
+  document.querySelectorAll('.tab-panel').forEach(p => { p.style.display='none'; });
+  document.getElementById('map-tab').style.display='block';
+}
+
+// ====================== TABLE ======================
+function renderTable() {
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = Object.entries(POINTS).map(([n, p]) => `
+    <tr onclick="selectAndView(${n})">
+      <td class="td-num">⬤ ${n}</td>
+      <td class="td-pos">${p.coord}</td>
+      <td>${p.pos}</td>
+      <td class="td-effect">${p.fx.substring(0,80)}${p.fx.length>80?'…':''}</td>
+    </tr>`).join('');
+}
+
+function filterTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const rows = document.getElementById('tableBody').querySelectorAll('tr');
+  rows.forEach(row => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+// ====================== INIT ======================
+renderPoints();
+renderDiseases();
+renderTable();
+</script>
+</body>
+</html>
